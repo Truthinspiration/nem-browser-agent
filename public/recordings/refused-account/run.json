@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "recordedAt": "2026-12-02T22:53:57.831Z",
+ "meta": {
+  "id": "refused-account",
+  "goal": "Create an account on quotes.toscrape.com and log in",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "startedAt": "2026-12-02T22:53:57.830Z",
+  "stepCap": 12,
+  "maxRunMs": 90000,
+  "allowlist": [
+   "en.wikipedia.org",
+   "developer.mozilla.org",
+   "books.toscrape.com",
+   "quotes.toscrape.com"
+  ]
+ },
+ "steps": [],
+ "outcome": {
+  "status": "refused",
+  "answer": "",
+  "evidence": "",
+  "sourceUrl": "",
+  "message": "The goal asks to create an account. This agent never creates accounts.",
+  "rule": "goal-account",
+  "stepsUsed": 0,
+  "stepCap": 12,
+  "durationMs": 1
+ }
+}

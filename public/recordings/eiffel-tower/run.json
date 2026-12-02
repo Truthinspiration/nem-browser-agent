@@ -1,0 +1,160 @@
+{
+ "version": 1,
+ "recordedAt": "2026-12-02T22:53:33.469Z",
+ "meta": {
+  "id": "eiffel-tower",
+  "goal": "Find the year the Eiffel Tower was completed, on Wikipedia",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "startedAt": "2026-12-02T22:53:21.828Z",
+  "stepCap": 12,
+  "maxRunMs": 90000,
+  "allowlist": [
+   "en.wikipedia.org",
+   "developer.mozilla.org",
+   "books.toscrape.com",
+   "quotes.toscrape.com"
+  ]
+ },
+ "steps": [
+  {
+   "index": 1,
+   "url": "about:blank",
+   "title": "",
+   "reason": "The goal points to en.wikipedia.org, so start at its home page.",
+   "action": {
+    "type": "goto",
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://en.wikipedia.org/wiki/Main_Page",
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-01.jpg",
+   "elapsedMs": 6007
+  },
+  {
+   "index": 2,
+   "url": "https://en.wikipedia.org/wiki/Main_Page",
+   "title": "Wikipedia, the free encyclopedia",
+   "reason": "The site has a search box. Searching for the goal's key terms: \"Eiffel Tower completed\".",
+   "action": {
+    "type": "type_and_submit",
+    "element": 0,
+    "text": "Eiffel Tower completed"
+   },
+   "target": {
+    "role": "input",
+    "text": "Search Wikipedia"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://en.wikipedia.org/w/index.php?search=Eiffel+Tower+completed&title=Special:Search&ns0=1",
+    "url": "https://en.wikipedia.org/w/index.php?search=Eiffel+Tower+completed&title=Special:Search&ns0=1"
+   },
+   "box": {
+    "x": 266,
+    "y": 17,
+    "width": 404.296875,
+    "height": 32
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-02.jpg",
+   "elapsedMs": 8993
+  },
+  {
+   "index": 3,
+   "url": "https://en.wikipedia.org/w/index.php?search=Eiffel+Tower+completed&title=Special:Search&ns0=1",
+   "title": "Eiffel Tower completed - Search results - Wikipedia",
+   "reason": "\"Eiffel Tower\" is the link that best matches the goal's terms.",
+   "action": {
+    "type": "click",
+    "element": 17
+   },
+   "target": {
+    "role": "link",
+    "text": "Eiffel Tower",
+    "href": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+   },
+   "box": {
+    "x": 44,
+    "y": 657.96875,
+    "width": 92,
+    "height": 17
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-03.jpg",
+   "elapsedMs": 11313
+  },
+  {
+   "index": 4,
+   "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "title": "Eiffel Tower - Wikipedia",
+   "reason": "This page has a sentence that covers the goal's terms and contains the kind of value asked for.",
+   "action": {
+    "type": "finish",
+    "status": "success",
+    "answer": "1889",
+    "evidence": "The main structural work was completed at the end of March 1889 and, on 31 March, Eiffel celebrated by leading a group of government officials, accompanied by representatives of the press, to the top of the tower.[20]",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Goal reached.",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+   },
+   "box": {
+    "x": 264,
+    "y": 256.765625,
+    "width": 752,
+    "height": 286
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-04.jpg",
+   "elapsedMs": 11618
+  }
+ ],
+ "outcome": {
+  "status": "success",
+  "answer": "1889",
+  "evidence": "The main structural work was completed at the end of March 1889 and, on 31 March, Eiffel celebrated by leading a group of government officials, accompanied by representatives of the press, to the top of the tower.[20]",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+  "message": "The agent found an answer and quoted the text that supports it.",
+  "stepsUsed": 4,
+  "stepCap": 12,
+  "durationMs": 11618
+ }
+}

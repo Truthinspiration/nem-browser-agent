@@ -1,0 +1,194 @@
+{
+ "version": 1,
+ "recordedAt": "2026-12-02T22:53:41.784Z",
+ "meta": {
+  "id": "mdn-flat-depth",
+  "goal": "What is the default depth of Array.prototype.flat according to MDN?",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "startedAt": "2026-12-02T22:53:34.189Z",
+  "stepCap": 12,
+  "maxRunMs": 90000,
+  "allowlist": [
+   "en.wikipedia.org",
+   "developer.mozilla.org",
+   "books.toscrape.com",
+   "quotes.toscrape.com"
+  ]
+ },
+ "steps": [
+  {
+   "index": 1,
+   "url": "about:blank",
+   "title": "",
+   "reason": "The goal points to developer.mozilla.org, so start at its home page.",
+   "action": {
+    "type": "goto",
+    "url": "https://developer.mozilla.org/en-US/"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://developer.mozilla.org/en-US/",
+    "url": "https://developer.mozilla.org/en-US/"
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-01.jpg",
+   "elapsedMs": 3496
+  },
+  {
+   "index": 2,
+   "url": "https://developer.mozilla.org/en-US/",
+   "title": "MDN Web Docs",
+   "reason": "No search box is showing, but there is a Search button. Opening it.",
+   "action": {
+    "type": "click",
+    "element": 3
+   },
+   "target": {
+    "role": "button",
+    "text": "Search"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Done; the page address did not change.",
+    "url": "https://developer.mozilla.org/en-US/"
+   },
+   "box": {
+    "x": 463.5,
+    "y": 413.203125,
+    "width": 159,
+    "height": 78.375
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-02.jpg",
+   "elapsedMs": 3851
+  },
+  {
+   "index": 3,
+   "url": "https://developer.mozilla.org/en-US/",
+   "title": "MDN Web Docs",
+   "reason": "The site has a search box. Searching for the goal's key terms: \"default depth Array.prototype.flat\".",
+   "action": {
+    "type": "type_and_submit",
+    "element": 0,
+    "text": "default depth Array.prototype.flat"
+   },
+   "target": {
+    "role": "input",
+    "text": "Search"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://developer.mozilla.org/en-US/search?q=default+depth+Array.prototype.flat",
+    "url": "https://developer.mozilla.org/en-US/search?q=default+depth+Array.prototype.flat"
+   },
+   "box": {
+    "x": 289.5,
+    "y": 134,
+    "width": 718,
+    "height": 28
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-03.jpg",
+   "elapsedMs": 5379
+  },
+  {
+   "index": 4,
+   "url": "https://developer.mozilla.org/en-US/search?q=default+depth+Array.prototype.flat",
+   "title": "Search | MDN",
+   "reason": "\"Array.prototype.flat()\" is the link that best matches the goal's terms.",
+   "action": {
+    "type": "click",
+    "element": 2
+   },
+   "target": {
+    "role": "link",
+    "text": "Array.prototype.flat()",
+    "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+   },
+   "box": {
+    "x": 209,
+    "y": 345.78125,
+    "width": 230,
+    "height": 29
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-04.jpg",
+   "elapsedMs": 7492
+  },
+  {
+   "index": 5,
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat",
+   "title": "Array.prototype.flat() - JavaScript | MDN",
+   "reason": "This page has a sentence that covers the goal's terms and contains the kind of value asked for.",
+   "action": {
+    "type": "finish",
+    "status": "success",
+    "answer": "Defaults to 1.",
+    "evidence": "The depth level specifying how deep a nested array structure should be flattened. Defaults to 1.",
+    "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Goal reached.",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+   },
+   "box": {
+    "x": 304,
+    "y": 371.5,
+    "width": 673,
+    "height": 56
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-05.jpg",
+   "elapsedMs": 7574
+  }
+ ],
+ "outcome": {
+  "status": "success",
+  "answer": "Defaults to 1.",
+  "evidence": "The depth level specifying how deep a nested array structure should be flattened. Defaults to 1.",
+  "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat",
+  "message": "The agent found an answer and quoted the text that supports it.",
+  "stepsUsed": 5,
+  "stepCap": 12,
+  "durationMs": 7575
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "version": 1,
+ "recordedAt": "2026-12-02T22:53:51.469Z",
+ "meta": {
+  "id": "book-price",
+  "goal": "Find the price of the book \"In Her Wake\" on books.toscrape.com",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "startedAt": "2026-12-02T22:53:42.495Z",
+  "stepCap": 12,
+  "maxRunMs": 90000,
+  "allowlist": [
+   "en.wikipedia.org",
+   "developer.mozilla.org",
+   "books.toscrape.com",
+   "quotes.toscrape.com"
+  ]
+ },
+ "steps": [
+  {
+   "index": 1,
+   "url": "about:blank",
+   "title": "",
+   "reason": "The goal points to books.toscrape.com, so start at its home page.",
+   "action": {
+    "type": "goto",
+    "url": "https://books.toscrape.com/"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://books.toscrape.com/",
+    "url": "https://books.toscrape.com/"
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-01.jpg",
+   "elapsedMs": 4720
+  },
+  {
+   "index": 2,
+   "url": "https://books.toscrape.com/",
+   "title": "All products | Books to Scrape - Sandbox",
+   "reason": "Nothing on this page matches the goal. Trying the next page of the listing.",
+   "action": {
+    "type": "click",
+    "element": 113
+   },
+   "target": {
+    "role": "link",
+    "text": "next",
+    "href": "https://books.toscrape.com/catalogue/page-2.html"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://books.toscrape.com/catalogue/page-2.html",
+    "url": "https://books.toscrape.com/catalogue/page-2.html"
+   },
+   "box": {
+    "x": 1178.53125,
+    "y": 718.109375,
+    "width": 56.46875,
+    "height": 32
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-02.jpg",
+   "elapsedMs": 7228
+  },
+  {
+   "index": 3,
+   "url": "https://books.toscrape.com/catalogue/page-2.html",
+   "title": "All products | Books to Scrape - Sandbox",
+   "reason": "\"In Her Wake\" is the link that best matches the goal's terms.",
+   "action": {
+    "type": "click",
+    "element": 0
+   },
+   "target": {
+    "role": "link",
+    "text": "In Her Wake",
+    "href": "https://books.toscrape.com/catalogue/in-her-wake_980/index.html"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://books.toscrape.com/catalogue/in-her-wake_980/index.html",
+    "url": "https://books.toscrape.com/catalogue/in-her-wake_980/index.html"
+   },
+   "box": {
+    "x": 365,
+    "y": 417.109375,
+    "width": 195,
+    "height": 155
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-03.jpg",
+   "elapsedMs": 8910
+  },
+  {
+   "index": 4,
+   "url": "https://books.toscrape.com/catalogue/in-her-wake_980/index.html",
+   "title": "In Her Wake | Books to Scrape - Sandbox",
+   "reason": "This page has a sentence that covers the goal's terms and contains the kind of value asked for.",
+   "action": {
+    "type": "finish",
+    "status": "success",
+    "answer": "£12.84",
+    "evidence": "£12.84",
+    "sourceUrl": "https://books.toscrape.com/catalogue/in-her-wake_980/index.html"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Goal reached.",
+    "url": "https://books.toscrape.com/catalogue/in-her-wake_980/index.html"
+   },
+   "box": {
+    "x": 655,
+    "y": 274.21875,
+    "width": 580,
+    "height": 37.140625
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-04.jpg",
+   "elapsedMs": 8953
+  }
+ ],
+ "outcome": {
+  "status": "success",
+  "answer": "£12.84",
+  "evidence": "£12.84",
+  "sourceUrl": "https://books.toscrape.com/catalogue/in-her-wake_980/index.html",
+  "message": "The agent found an answer and quoted the text that supports it.",
+  "stepsUsed": 4,
+  "stepCap": 12,
+  "durationMs": 8954
+ }
+}

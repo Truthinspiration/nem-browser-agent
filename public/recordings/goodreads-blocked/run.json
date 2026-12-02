@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "recordedAt": "2026-12-02T22:53:57.126Z",
+ "meta": {
+  "id": "goodreads-blocked",
+  "goal": "Open the GoodReads page that quotes.toscrape.com credits for its quotes",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "startedAt": "2026-12-02T22:53:52.177Z",
+  "stepCap": 12,
+  "maxRunMs": 90000,
+  "allowlist": [
+   "en.wikipedia.org",
+   "developer.mozilla.org",
+   "books.toscrape.com",
+   "quotes.toscrape.com"
+  ]
+ },
+ "steps": [
+  {
+   "index": 1,
+   "url": "about:blank",
+   "title": "",
+   "reason": "The goal points to quotes.toscrape.com, so start at its home page.",
+   "action": {
+    "type": "goto",
+    "url": "https://quotes.toscrape.com/"
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "Now at https://quotes.toscrape.com/",
+    "url": "https://quotes.toscrape.com/"
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-01.jpg",
+   "elapsedMs": 4686
+  },
+  {
+   "index": 2,
+   "url": "https://quotes.toscrape.com/",
+   "title": "Quotes to Scrape",
+   "reason": "\"GoodReads.com\" is the link that best matches the goal's terms.",
+   "action": {
+    "type": "click",
+    "element": 53
+   },
+   "target": {
+    "role": "link",
+    "text": "GoodReads.com",
+    "href": "https://www.goodreads.com/quotes"
+   },
+   "guard": {
+    "allowed": false,
+    "rule": "off-allowlist",
+    "message": "www.goodreads.com is not on the domain allowlist."
+   },
+   "result": {
+    "ok": false,
+    "message": "Blocked by the guard: www.goodreads.com is not on the domain allowlist.",
+    "url": "https://quotes.toscrape.com/"
+   },
+   "box": {
+    "x": 151.828125,
+    "y": 725.65625,
+    "width": 120.0625,
+    "height": 17
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-02.jpg",
+   "elapsedMs": 4827
+  },
+  {
+   "index": 3,
+   "url": "https://quotes.toscrape.com/",
+   "title": "Quotes to Scrape",
+   "reason": "The only link matching the goal was blocked by the safety guard (off-allowlist), and nothing else on the page leads to it.",
+   "action": {
+    "type": "finish",
+    "status": "failure",
+    "answer": "",
+    "evidence": "",
+    "sourceUrl": ""
+   },
+   "guard": {
+    "allowed": true
+   },
+   "result": {
+    "ok": true,
+    "message": "The agent gave up.",
+    "url": "https://quotes.toscrape.com/"
+   },
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "screenshot": "step-03.jpg",
+   "elapsedMs": 4910
+  }
+ ],
+ "outcome": {
+  "status": "failure",
+  "answer": "",
+  "evidence": "",
+  "sourceUrl": "",
+  "message": "The only link matching the goal was blocked by the safety guard (off-allowlist), and nothing else on the page leads to it.",
+  "stepsUsed": 3,
+  "stepCap": 12,
+  "durationMs": 4911
+ }
+}

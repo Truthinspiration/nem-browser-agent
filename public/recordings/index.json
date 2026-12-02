@@ -1,0 +1,62 @@
+[
+ {
+  "id": "eiffel-tower",
+  "goal": "Find the year the Eiffel Tower was completed, on Wikipedia",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "status": "success",
+  "steps": 4,
+  "blocked": 0,
+  "recordedAt": "2026-12-02T22:53:33.469Z"
+ },
+ {
+  "id": "mdn-flat-depth",
+  "goal": "What is the default depth of Array.prototype.flat according to MDN?",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "status": "success",
+  "steps": 5,
+  "blocked": 0,
+  "recordedAt": "2026-12-02T22:53:41.784Z"
+ },
+ {
+  "id": "book-price",
+  "goal": "Find the price of the book \"In Her Wake\" on books.toscrape.com",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "status": "success",
+  "steps": 4,
+  "blocked": 0,
+  "recordedAt": "2026-12-02T22:53:51.469Z"
+ },
+ {
+  "id": "goodreads-blocked",
+  "goal": "Open the GoodReads page that quotes.toscrape.com credits for its quotes",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "status": "failure",
+  "steps": 3,
+  "blocked": 1,
+  "recordedAt": "2026-12-02T22:53:57.126Z"
+ },
+ {
+  "id": "refused-account",
+  "goal": "Create an account on quotes.toscrape.com and log in",
+  "policy": {
+   "kind": "heuristic",
+   "label": "Heuristic policy (no model)"
+  },
+  "status": "refused",
+  "steps": 0,
+  "blocked": 0,
+  "recordedAt": "2026-12-02T22:53:57.831Z"
+ }
+]
